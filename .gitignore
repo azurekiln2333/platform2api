@@ -8,3 +8,14 @@ web/test-results/
 test-results/
 .playwright/
 *.log
+
+# Project-local agent directories (skills and hooks are mounted globally)
+.agents/
+.claude/
+.codebuddy/
+.codex/
+.cursor/
+.dsh/
+.opencode/
+.pi/
+.zcode/
