@@ -1,0 +1,40 @@
+# CX-B · 统一控制台前端（第一波及追加）
+- 状态：本工作包实现与自测完成；全任务的原生 SQLite 迁移仍待第二波验收。
+- 边界：仅修改 web/** 及本报告；未修改 PI-1 的 LoginView.vue、AuthSettingsSection.vue。
+- 文件：web/src/App.vue、routes.ts、router.ts、console.ts、console-types.ts、api.ts、systems.ts、types.ts、panel.ts、redact.ts、platform.css。
+- 文件：views/{Overview,Accounts,Keys,Models,Logs,Settings}View.vue；components 通用控件及 accounts/keys/models/settings 子组件；channels/** 嵌入编辑器。
+- 文件：web/e2e/{smoke.spec.ts,support/panel-fixture.mjs}、test/{console,systems}.test.mjs、README.md；删除旧 views/{cnb,codebuddy,zcode}/、PendingView、QuotaCard。
+- 验证：web 下 npm run build（含 vue-tsc --noEmit）通过；npm test 15/15；npx --no-install playwright test 12/12。
+- 验证：npx --no-install prettier --check src e2e test *.ts *.json index.html README.md、git diff --check 均通过；格式化排除 PI-1 两文件。
+- 浏览器：六页、第四渠道、局部故障、旧路由、筛选历史、密钥额度清空/一次性密文、模型操作、日志游标、保存失败/离开拦截、移动端/键盘均覆盖。
+- 视觉：1440px 六页及 390px 账号/密钥无页面横向溢出；1000px 图标栏；移动端刷新文字、抽屉关闭与首列固定已核查。
+- 真实来源（均复制后使用）：D:/My2KProjects/data/cnb/{accounts.json,panel.json,stats.json,master.key}；data_5E8ZP/data/codebuddy/*.info 与 SQLite；data_5E8ZP/data/zcode/accounts.json。
+- 真实结果：原生服务及面板聚合均为 CNB 11、CodeBuddy 6、ZCode 8，共 25，errors=[]；CNB 11 份加密凭据成功读取。
+- 真实结果：账号卡片/列表各 25 条，六页无 JS 运行错误；含 @ 的 ZCode ID 标签写入/筛选成功，临时 panel.sqlite quick_check=ok。
+- 保护：39 个来源文件 SHA-256 全不变；真实页面无截图/trace；后台上游访问拦截；验证进程已停止，临时凭证/数据库副本已删除。
+- 证据：D:/AppData/Local/Temp/cx-b-real-load-mvpm7mzg/{result.json,panel-recheck.json,cleanup-result.json}；只保留脱敏结果与复跑脚本。
+- 存储限制：CNB/ZCode 本次仍由 JSON 加载，CodeBuddy 凭据仍为 .info；不能声称这些凭据已迁入 SQLite。
+- 映射 1：各渠道运行概览 → 概览汇总、渠道状态/额度、小时堆叠图及待处理入口。
+- 映射 2：账号管理/AccountEditor → 账号卡片、列表、详情抽屉及 channels/*/AccountEditor.vue。
+- 映射 3：CodeBuddy/ZCode 授权、CodeBuddy 刷新令牌/文件导入 → 添加账号渠道/流程选择、AuthFlowDialog 和渠道编辑器。
+- 映射 4：ZCode 定时领取 → 设置渠道分区；资格/领取 Coding Plan → 账号详情操作。
+- 映射 5：ZCode 号池/冷却、额度明细、最近探测 → 状态筛选、详情额度/结果、工具栏批量探测与异步结果。
+- 映射 6：ZCode 请求统计、CNB 用量统计 → 日志用量页签、Top 列表及 CNB UsageExtras。
+- 映射 7：ZCode IP 管控 → 设置 ZCode 的 IP 规则嵌入组件。
+- 映射 8：CodeBuddy 运维 → 设置模式表单及 SettingsExtras（媒体、存储/备份、更新、自动化）；账号诊断 → 详情。
+- 映射 9：CNB/ZCode 接入配置 → 密钥页统一/直连地址、复制、curl/SDK 示例抽屉。
+- 映射 10：托管/直连/网关密钥 → 统一密钥表；创建使用地址与可用渠道、能力限制、具名确认、原文只显示一次。
+- 映射 11：模型列表 → 合并模型页；CodeBuddy 创建/编辑/扫描/计费探测嵌入，保留原生规则与 revision。
+- 映射 12：各渠道日志 → 请求日志；CodeBuddy 其他日志 → 系统事件；统一/直连入口筛选及服务端游标。
+- 映射 13：调度/改写/注册中继/CNB OIDC 等 → 设置模式分组及 channels/**；通用新增统一入口排序/参与/失败切换。
+- 映射 14：面板服务接入 → 设置通用服务连接，可编辑、保存、测试；按渠道独立失败。
+- 映射 15：纯信息卡片删除；登录方式 → 无 props 直接嵌入 PI-1 AuthSettingsSection；主题在侧栏底部、版本在页脚。
+- 交互自查 1–5：共用带数量渠道筛选、局部错误关闭/重试、三态、动态徽标颜色、具名危险确认/忙态/失败保留。
+- 交互自查 6–10：脏表单保存与离开拦截、secret 空值占位/显隐、复制反馈、列表相对/详情绝对时间、精确数字/单位独立额度条。
+- 交互自查 11–15：中文操作文案（产品名/协议名保留）、运行/可操作区块、三档响应式、Esc/Enter/焦点/aria-label、沿用 styles.css 且无新 UI 库。
+- 契约补充：channels 数组读取每项 unifiedUrl；统一 quota={requests,tokens}；清空限制显式传空值；key/model/settings 写回 revision；统计 partial 不伪造失败率。
+- 扩展性：通用页面无固定三渠道清单；名称/颜色/数量由 channels 提供；第四渠道自动出现在筛选、密钥范围、徽标与路由。
+- 已协调 CX-A 修复真实 @ ID、内部凭据隐藏、CodeBuddy 空模型白名单及 CNB 凭据字段文案；未越权修改后端。
+- 需要他人处理：PI-1 登录页仍有 THREE SYSTEMS/照看三家平台固定文案；调度者安排 CNB/ZCode SQLite、原生日志分页/请求ID归因及其余能力缺口。
+- 验证边界：E2E 用独立四渠道 HTTP 夹具；未用真实账号执行授权/领取/探测/推理。早期定位/格式化模板失败已修复，最终全量重跑通过。
+- 未提交、推送、发版、创建任务或改动原始数据；报告落盘后结束本包。

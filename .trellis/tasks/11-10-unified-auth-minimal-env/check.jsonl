@@ -1,0 +1,7 @@
+{"file":".trellis/spec/backend/index.md","reason":"backend conventions for the panel"}
+{"file":".trellis/spec/frontend/index.md","reason":"console conventions"}
+{"file":".trellis/spec/guides/index.md","reason":"shared thinking guides"}
+{"file":".trellis/tasks/11-09-unified-platform-management/research/integration-overview.md","reason":"topology and constraints"}
+{"file":".trellis/tasks/11-09-unified-platform-management/research/cnb-management.md","reason":"CNB management surface"}
+{"file":".trellis/tasks/11-09-unified-platform-management/research/codebuddy-management.md","reason":"CodeBuddy auth and management surface"}
+{"file":".trellis/tasks/11-09-unified-platform-management/research/zcode-management.md","reason":"ZCode management surface"}

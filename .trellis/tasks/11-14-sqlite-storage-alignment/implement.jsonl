@@ -1,0 +1,3 @@
+{"file": ".trellis/spec/backend/index.md", "reason": "backend conventions"}
+{"file": ".trellis/spec/guides/index.md", "reason": "shared thinking guides"}
+{"file": "src/store.mjs", "reason": "reference SQLite store: schema_version, legacy_imports, backup rename"}
